@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Cartão Pessoal | Thayna</title>
+
+  <style>
+    body {
+      background-color: #d096f1; /* Roxo suave */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden; /* Evita barras de rolagem com os corações */
+      position: relative;
+    }
+
+    .cartao {
+      width: 450px; 
+      min-height: 550px;
+      padding: 40px;
+      background-color: white;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      background-image: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), 
+                        url('https://i.pinimg.com/originals/8a/0a/f2/8a0af26027376c611425e4c03cc56066.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.3s ease;
+      z-index: 10; /* Garante que o cartão fique acima dos corações */
+    }
+
+    .cartao:hover {
+      transform: scale(1.02);
+    }
+
+    .emoji {
+      font-size: 60px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #4b0082;
+      margin: 15px 0;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #333;
+      font-style: italic;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: rgba(208, 150, 241, 0.3);
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* Estilo dos Corações */
+    .coracao {
+      position: absolute;
+      color: white;
+      font-size: 20px;
+      pointer-events: none; /* O mouse ignora o coração para não travar */
+      animation: flutuar 2s linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes flutuar {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cartao">
+    <div class="emoji">★</div>
+    <h1>Thayna Vitória de Barros</h1>
+    <p>Sou uma menina que se inspira no mundo e tudo o que ele tem a oferecer.</p>
+    <ul>
+      <li>Kuromi 🖤​💜🤍​</li>   
+      <li>Jogar jogos Indie ​🎮​🕹️​</li>
+      <li>Passar tempo com meu esposo 👩‍❤️‍👨</li>
+    </ul>
+  </div>
+
+  <script>
+    // Adiciona o evento de movimento do mouse no fundo (body)
+    document.body.addEventListener('mousemove', function(e) {
+      // Verifica se o mouse NÃO está em cima do cartão
+      if (!e.target.closest('.cartao')) {
+        criarCoracao(e.pageX, e.pageY);
+      }
+    });
+
+    function criarCoracao(x, y) {
+      const coracao = document.createElement('span');
+      coracao.innerHTML = '🤍'; // Coração branco
+      coracao.classList.add('coracao');
+      
+      // Posição onde o mouse está
+      coracao.style.left = x + 'px';
+      coracao.style.top = y + 'px';
+      
+      // Tamanho aleatório para variar
+      const tamanho = Math.random() * 20 + 20 + 'px';
+      coracao.style.fontSize = tamanho;
+
+      document.body.appendChild(coracao);
+
+      // Remove o coração da tela após a animação acabar (2 segundos)
+      setTimeout(() => {
+        coracao.remove();
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
